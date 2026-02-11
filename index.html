@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>মহা ধামাকা লটারি ২০২৬</title>
+    
+    <script src="https://pl28697266.effectivegatecpm.com/c9/11/cb/c911cbc159d1d3e90a03b86da2c7a6ff.js"></script>
+
+    <script src="https://pl28697307.effectivegatecpm.com/50/60/67/5060674ae3c75c9ca9234e2ff3e33c7e.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        * { touch-action: manipulation; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { 
+            background: #000; color: white; font-family: 'Segoe UI', sans-serif; 
+            display: flex; flex-direction: column; align-items: center; 
+            min-height: 100vh; margin: 0; padding-bottom: 120px; /* নিচের অ্যাডের জন্য জায়গা */
+        }
+        
+        /* অ্যাড বক্স ডিজাইন */
+        .ad-top { margin-top: 5px; width: 320px; min-height: 50px; text-align: center; }
+        .ad-bottom-fixed { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); z-index: 500; background: #000; width: 320px; text-align: center; }
+
+        .header { background: yellow; color: red; font-weight: bold; padding: 10px 20px; border-radius: 30px; margin: 10px 0; animation: blink 1s infinite; font-size: 18px; }
+        @keyframes blink { 50% { opacity: 0.4; } }
+
+        .slot-container { display: flex; gap: 8px; margin-bottom: 15px; }
+        .slot { width: 65px; height: 90px; background: #fff; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 40px; color: #333; border: 4px solid #f1c40f; }
+
+        .spin-btn { width: 100px; height: 100px; border-radius: 50%; border: 5px solid #fff; background: #ff4757; color: #fff; font-size: 18px; font-weight: bold; box-shadow: 0 8px #c0392b; cursor: pointer; margin: 10px 0; }
+        .spin-btn:disabled { background: #555; box-shadow: none; transform: translateY(5px); }
+
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 9999; align-items: center; justify-content: center; padding: 20px; }
+        .modal-content { background: #fff; color: #333; padding: 25px; border-radius: 20px; width: 100%; max-width: 380px; text-align: center; position: relative; }
+        .close-btn { position: absolute; top: 10px; right: 15px; font-size: 28px; cursor: pointer; color: #000; font-weight: bold; }
+
+        .share-btn { display: block; width: 100%; padding: 15px; margin: 10px 0; border-radius: 12px; color: #fff; font-weight: bold; cursor: pointer; border: none; font-size: 16px; }
+        .wp { background: #25D366; } .fb { background: #1877F2; }
+
+        input { width: 100%; padding: 12px; margin: 8px 0; border: 2px solid #ddd; border-radius: 10px; font-size: 16px; }
+        .submit-btn { background: #f1c40f; color: #000; border: none; padding: 15px; width: 100%; border-radius: 10px; font-weight: bold; cursor: pointer; }
+
+        #selection-panel { position: fixed; inset: 0; background: #000; z-index: 10000; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .item-card { background: #fff; color: #000; padding: 15px; margin: 10px; width: 220px; border-radius: 10px; text-align: center; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div class="ad-top">
+        <script>
+            atOptions = { 'key' : 'e4f630c5c6750e871d56e5ef59710b10', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {} };
+        </script>
+        <script src="https://www.highperformanceformat.com/e4f630c5c6750e871d56e5ef59710b10/invoke.js"></script>
+    </div>
+
+    <div class="ad-top">
+        <script>
+            atOptions = { 'key' : 'b573297b8af97b801d91294ad7788439', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {} };
+        </script>
+        <script src="https://www.highperformanceformat.com/b573297b8af97b801d91294ad7788439/invoke.js"></script>
+    </div>
+
+    <div id="selection-panel">
+        <h1 style="color:#f1c40f">কি জিততে চান?</h1>
+        <div class="item-card" onclick="selectItem('💻')">💻 ল্যাপটপ</div>
+        <div class="item-card" onclick="selectItem('📱')">📱 আইফোন</div>
+        <div class="item-card" onclick="selectItem('⌚')">⌚ স্মার্ট ওয়াচ</div>
+        <div class="item-card" onclick="selectItem('💵')">💵 নগদ টাকা</div>
+    </div>
+
+    <div class="header">🔥 মহা ধামাকা অফার ২০২৬ 🔥</div>
+    <div id="msg" style="margin-bottom: 5px; color: #f1c40f; font-weight: bold;">টার্গেট সেট করুন</div>
+
+    <div class="slot-container">
+        <div id="s1" class="slot">❓</div>
+        <div id="s2" class="slot">❓</div>
+        <div id="s3" class="slot">❓</div>
+        <div id="s4" class="slot">❓</div>
+    </div>
+
+    <p style="margin: 5px 0;">চেষ্টা করেছেন: <span id="tries">0</span>/25</p>
+    <button id="spinBtn" class="spin-btn" onclick="spin()">SPIN</button>
+
+    <div class="ad-bottom-fixed">
+        <div style="margin-bottom: 5px;">
+            <script>
+                atOptions = { 'key' : 'a18c6d793b87e205fd3380ac1d61da9a', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {} };
+            </script>
+            <script src="https://www.highperformanceformat.com/a18c6d793b87e205fd3380ac1d61da9a/invoke.js"></script>
+        </div>
+        <div>
+            <script>
+                atOptions = { 'key' : 'e4f630c5c6750e871d56e5ef59710b10', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {} };
+            </script>
+            <script src="https://www.highperformanceformat.com/e4f630c5c6750e871d56e5ef59710b10/invoke.js"></script>
+        </div>
+    </div>
+
+    <div id="mainModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle" style="color:#e67e22; margin:0">🎉 অভিনন্দন!</h2>
+            <p>পুরস্কার নিতে ১০ বার শেয়ার করুন।</p>
+            <div style="background:#f1f1f1; padding:10px; border-radius:10px; font-size:16px; font-weight: bold;">
+                শেয়ার কাউন্ট: <span id="sc">0</span>/10
+            </div>
+            <button onclick="handleShare('wp')" class="share-btn wp">WhatsApp এ শেয়ার</button>
+            <button onclick="handleShare('fb')" class="share-btn fb">Facebook এ শেয়ার</button>
+            
+            <div id="withdrawForm" style="display:none; border-top: 2px solid #ddd; margin-top: 15px; padding-top: 10px;">
+                <input type="number" id="phoneBox" placeholder="১০ ডিজিট মোবাইল নম্বর">
+                <input type="text" id="upiBox" placeholder="আপনার UPI ID">
+                <button class="submit-btn" onclick="validateAndSubmit()">উইথড্র কনফার্ম</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let target = localStorage.getItem('target') || '';
+        let spinTries = parseInt(localStorage.getItem('spinTries')) || 0;
+        let shareCount = parseInt(localStorage.getItem('shareCount')) || 0;
+        let won = localStorage.getItem('won') === 'true';
+        let audio = null;
+        const items = ['💻', '📱', '⌚', '💵', '🎁', '🎧'];
+
+        window.onload = () => {
+            if(target) {
+                document.getElementById('selection-panel').style.display = 'none';
+                document.getElementById('s1').innerText = target;
+            }
+            document.getElementById('tries').innerText = spinTries;
+            document.getElementById('sc').innerText = shareCount;
+            if(won) showModal();
+            checkLimit();
+        };
+
+        function selectItem(i) {
+            target = i;
+            localStorage.setItem('target', i);
+            document.getElementById('selection-panel').style.display = 'none';
+            document.getElementById('s1').innerText = i;
+        }
+
+        function playSound() {
+            if(!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
+            let o = audio.createOscillator();
+            let g = audio.createGain();
+            o.frequency.value = 400 + Math.random()*300;
+            o.connect(g); g.connect(audio.destination);
+            o.start(); g.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + 0.1);
+            o.stop(audio.currentTime + 0.1);
+        }
+
+        function checkLimit() {
+            if(spinTries >= 25 && !won) {
+                document.getElementById('msg').innerText = "আজকের লিমিট শেষ! কাল আবার চেষ্টা করুন।";
+                document.getElementById('spinBtn').disabled = true;
+            }
+        }
+
+        function spin() {
+            if(spinTries >= 25) return checkLimit();
+            document.getElementById('spinBtn').disabled = true;
+            let count = 0;
+            let timer = setInterval(() => {
+                document.getElementById('s2').innerText = items[Math.floor(Math.random()*items.length)];
+                document.getElementById('s3').innerText = items[Math.floor(Math.random()*items.length)];
+                document.getElementById('s4').innerText = items[Math.floor(Math.random()*items.length)];
+                playSound();
+                count++;
+                if(count > 20) { clearInterval(timer); logic(); }
+            }, 80);
+        }
+
+        function logic() {
+            spinTries++;
+            localStorage.setItem('spinTries', spinTries);
+            document.getElementById('tries').innerText = spinTries;
+            if(spinTries === 25) {
+                document.getElementById('s1').innerText = document.getElementById('s2').innerText = 
+                document.getElementById('s3').innerText = document.getElementById('s4').innerText = target;
+                won = true; localStorage.setItem('won', 'true');
+                confetti();
+                setTimeout(showModal, 1500);
+            } else {
+                document.getElementById('msg').innerText = "একটুর জন্য হলো না! আবার করুন।";
+                document.getElementById('spinBtn').disabled = false;
+                checkLimit();
+            }
+        }
+
+        function showModal() {
+            document.getElementById('mainModal').style.display = 'flex';
+            if(shareCount >= 10) document.getElementById('withdrawForm').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('mainModal').style.display = 'none';
+            document.getElementById('spinBtn').disabled = false;
+        }
+
+        function handleShare(p) {
+            let start = Date.now();
+            let url = p === 'wp' ? "whatsapp://send?text=আমি জিতেছি! তুইও ট্রাই কর: " + window.location.href : "https://www.facebook.com/sharer/sharer.php?u=" + window.location.href;
+            window.open(url, '_blank');
+            let checkBack = setInterval(() => {
+                if (!document.hidden) {
+                    clearInterval(checkBack);
+                    if(Date.now() - start > 4000) {
+                        shareCount = Math.min(10, shareCount + 1);
+                        localStorage.setItem('shareCount', shareCount);
+                        document.getElementById('sc').innerText = shareCount;
+                        if(shareCount >= 10) document.getElementById('withdrawForm').style.display = 'block';
+                    } else {
+                        alert("সঠিকভাবে শেয়ার করুন (কমপক্ষে ৪-৫ সেকেন্ড অপেক্ষা করুন)!");
+                    }
+                }
+            }, 1000);
+        }
+
+        function validateAndSubmit() {
+            let phRegex = /^[6-9]\d{9}$/;
+            let upiRegex = /@[a-zA-Z]{2,}/;
+            if(!phRegex.test(document.getElementById('phoneBox').value)) return alert("সঠিক ১০ ডিজিটের মোবাইল নম্বর দিন।");
+            if(!upiRegex.test(document.getElementById('upiBox').value)) return alert("সঠিক UPI ID দিন।");
+            alert("আপনার আবেদন সফল হয়েছে!\n১ মাস পর টাকা ঢুকে যাবে এবং কল করা হবে। ধন্যবাদ!");
+            localStorage.clear(); location.reload();
+        }
+    </script>
+</body>
+</html>
